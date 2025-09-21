@@ -210,21 +210,29 @@ public class AppController {
             applyView.showMessage("Please log in with a candidate account");
             return;
         }
-    
-        // เลือก model ตาม jobType โดยตรง (ไม่ต้องเดา/ลองสองรอบแล้ว)
+        java.time.Instant now = java.time.Instant.now();
+        String appliedAtText = dtFmt.format(now);
         if ("NORMAL".equalsIgnoreCase(jobType)) {
             var res = normalModel.apply(jobCode, currentCandidate.candidateCode);
-            applyView.showMessage(res.success ? "Application successful (" + res.applicationCode + ")" : res.message);
+            applyView.showMessage(
+                res.success
+                    ? "Application successful (" + res.applicationCode + ") at " + appliedAtText
+                    : res.message + " at " + appliedAtText
+            );
             if (res.success) backToList();
             return;
         } else if ("COOP".equalsIgnoreCase(jobType)) {
             var res = coopModel.apply(jobCode, currentCandidate.candidateCode);
-            applyView.showMessage(res.success ? "Application successful (" + res.applicationCode + ")" : res.message);
+            applyView.showMessage(
+                res.success
+                    ? "Application successful (" + res.applicationCode + ") at " + appliedAtText
+                    : res.message + " at " + appliedAtText
+            );
             if (res.success) backToList();
             return;
-        } else {
-            applyView.showMessage("Unsupported job type");
         }
+        
+        
     }
 
     // redirect user กลับไปยัง JobListView
